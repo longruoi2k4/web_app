@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Door System - Login & Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="icon-lock">🔐</div>
+                <h2>HỆ THỐNG CỬA THÔNG MINH</h2>
+                <p>Vui lòng đăng nhập để quản lý</p>
+            </div>
+            <div class="login-form">
+                <input type="text" id="username-input" placeholder="Tên đăng nhập (admin)">
+                <input type="password" id="password-input" placeholder="Mật khẩu (admin)">
+                <button onclick="handleLogin()" class="btn btn-primary full-width">ĐĂNG NHẬP</button>
+                <p id="login-error" style="color: #dc2626; margin-top: 15px; display: none; font-size: 0.85rem;">Sai tài khoản hoặc mật khẩu!</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="dashboard-wrapper" id="main-dashboard" style="display: none;">
+        <div class="container">
+            <header>
+                <h2>CONTROL PANEL</h2>
+                <div id="connection-status" class="badge">Checking...</div>
+            </header>
+            
+            <section class="video-section">
+                <div class="viewer" id="video-container">
+                    <div class="placeholder" id="txt-status">Nhấn "Bắt đầu Stream" để xem video</div>
+                    <img src="" id="stream-img">
+                </div>
+                <div class="status-bar">
+                    <span id="log-msg">Hệ thống sẵn sàng</span>
+                </div>
+            </section>
+
+            <section class="control-panel">
+                <button class="btn btn-primary full-width" id="btn-stream">BẮT ĐẦU STREAM</button>
+                <div class="grid-controls">
+                    <button class="btn btn-dark" id="btn-capture">CHỤP ẢNH</button>
+                    <button class="btn btn-purple" id="btn-detect">PHÁT HIỆN MẶT</button>
+                    <button class="btn btn-success" id="btn-enroll">ĐĂNG KÝ MẶT</button>
+                    <button class="btn btn-warning" id="btn-recognize">NHẬN DIỆN</button>
+                </div>
+            </section>
+            
+            <footer>
+                <p>ESP32-CAM IP: <span id="ip-display">192.168.36.114</span></p>
+            </footer>
+        </div>
+
+        <aside class="history-container">
+            <div class="history-header">
+                <h3>LỊCH SỬ RA VÀO</h3>
+                <button id="clear-history">Xóa danh sách</button>
+            </div>
+            <div id="history-list" class="history-list">
+                <div class="empty-state">Chưa có dữ liệu ra vào</div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
